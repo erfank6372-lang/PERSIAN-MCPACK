@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "مود Shaders Ultra",
+    "description": "گرافیک ماینکرافت رو متحول کن! شیدرهای واقع‌گرایانه با نورپردازی طبیعی، سایه‌های نرم و آب شفاف. مناسب کارت گرافیک متوسط به بالا.",
+    "price": 120000,
+    "image": "https://picsum.photos/seed/mc-shaders/600/450",
+    "file": "files/shaders-ultra.zip",
+    "category": "گرافیک",
+    "badge": "پرفروش",
+    "youtubeId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": 2,
+    "name": "مود OptiFine + Zoom",
+    "description": "بهینه‌سازی فوق‌العاده برای FPS بالاتر، قابلیت زوم با کلید C، تنظیمات گرافیکی پیشرفته و پشتیبانی از منابع‌پک‌های سنگین.",
+    "price": 80000,
+    "image": "https://picsum.photos/seed/mc-optifine/600/450",
+    "file": "files/optifine.zip",
+    "category": "بهینه‌سازی",
+    "badge": "جدید",
+    "youtubeId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": 3,
+    "name": "مود Furniture & Decor",
+    "description": "بیش از ۲۰۰ آیتم دکوراسیون داخلی: مبل، میز، چراغ، کابینت و... خانه‌های ماینکرافتی خودت رو حرفه‌ای بچین!",
+    "price": 95000,
+    "image": "https://picsum.photos/seed/mc-furniture/600/450",
+    "file": "files/furniture.zip",
+    "category": "دکوراسیون",
+    "badge": "",
+    "youtubeId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": 4,
+    "name": "مود Better Combat",
+    "description": "سیستم مبارزه کاملاً جدید با انیمیشن‌های روان، کمبوهای متنوع، سلاح‌های بیشتر و هوش مصنوعی بهتر برای دشمنان.",
+    "price": 110000,
+    "image": "https://picsum.photos/seed/mc-combat/600/450",
+    "file": "files/better-combat.zip",
+    "category": "گیم‌پلی",
+    "badge": "محبوب",
+    "youtubeId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": 5,
+    "name": "مود Biomes O' Plenty",
+    "description": "بیش از ۸۰ بایوم جدید با گیاهان، درختان و موجودات منحصربه‌فرد. دنیای ماینکرافتت دیگه تکراری نمی‌شه!",
+    "price": 130000,
+    "image": "https://picsum.photos/seed/mc-biomes/600/450",
+    "file": "files/biomes.zip",
+    "category": "دنیای جدید",
+    "badge": "",
+    "youtubeId": "dQw4w9WgXcQ"
+  },
+  {
+    "id": 6,
+    "name": "مود Tech & Machines",
+    "description": "ماشین‌آلات صنعتی، خطوط تولید خودکار، انرژی و برق. تجربه‌ای شبیه Factorio توی ماینکرافت!",
+    "price": 150000,
+    "image": "https://picsum.photos/seed/mc-tech/600/450",
+    "file": "files/tech-machines.zip",
+    "category": "تکنولوژی",
+    "badge": "ویژه",
+    "youtubeId": "dQw4w9WgXcQ"
+  }
+]
