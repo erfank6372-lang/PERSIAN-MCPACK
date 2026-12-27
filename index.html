@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crow™ Design — Mod Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070504;
+  --panel-bg:#14100c;
+  --text-main:#e8dcc8;
+  --text-muted:#8a7355;
+  --brass:#c9924a;
+  --brass-dark:#6b4420;
+  --glow:#8ff5da;
+  --yt-color:#ff4a4a;
+  --tg-color:#4ac1ff;
+  --card:#14100c;
+  --card-hover:#1a1410;
+  --border:rgba(201,146,74,0.2);
+  --border-strong:rgba(201,146,74,0.4);
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --shadow-hover:0 14px 36px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#f4efe6;
+  --panel-bg:#fffaf0;
+  --text-main:#2a2016;
+  --text-muted:#7a6a52;
+  --brass:#a8742c;
+  --brass-dark:#6b4420;
+  --glow:#2aa88a;
+  --card:#fffaf0;
+  --card-hover:#fff;
+  --border:rgba(168,116,44,0.25);
+  --border-strong:rgba(168,116,44,0.5);
+  --shadow:0 6px 20px rgba(42,32,22,.08);
+  --shadow-hover:0 12px 32px rgba(42,32,22,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn','Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text-main);
+  transition:background .35s,color .35s;
+  min-height:100vh;
+  line-height:1.7;
+  position:relative;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(138,58,26,0.15), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(201,146,74,0.08), transparent 40%);
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(255,255,255,0.008) 3px,rgba(255,255,255,0.008) 6px);
+  pointer-events:none;z-index:0;
+}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+.header{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;transition:background .35s,border-color .35s}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-main);font-weight:700;font-size:1.25rem}
+.logo img{height:40px;width:40px;object-fit:contain;border-radius:8px}
+.logo span{text-transform:lowercase;letter-spacing:-.5px;text-shadow:2px 2px 0 var(--brass-dark)}
+.logo .accent{color:var(--brass);font-style:italic;text-shadow:none}
+.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{background:var(--card);border:1px solid var(--border);color:var(--text-main);padding:9px 16px;border-radius:12px;font-family:inherit;font-size:.9rem;width:220px;transition:border-color .25s,background .25s}
+.search::placeholder{color:var(--text-muted)}
+.search:focus{outline:none;border-color:var(--brass);background:var(--card-hover)}
+.lang-btn{background:transparent;border:1px solid var(--border-strong);color:var(--brass);padding:8px 14px;border-radius:12px;cursor:pointer;font-size:.85rem;font-weight:700;font-family:inherit;transition:all .25s}
+.lang-btn:hover{background:rgba(201,146,74,.1);border-color:var(--brass)}
+.theme-toggle{background:var(--card);border:1px solid var(--border);color:var(--text-muted);width:40px;height:40px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.theme-toggle:hover{background:var(--card-hover);color:var(--text-main);border-color:var(--brass)}
+.theme-toggle svg{width:18px;height:18px}
+
+.hero{padding:60px 0 40px;text-align:center}
+.hero h1{font-size:2.3rem;font-weight:700;color:var(--text-main);margin-bottom:12px;letter-spacing:-.5px;text-shadow:2px 2px 0 var(--brass-dark)}
+.hero h1 .accent{color:var(--brass);font-style:italic;text-shadow:none}
+.hero p{color:var(--text-muted);font-size:1.05rem}
+.hero .status-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.8rem;color:var(--text-muted);background:rgba(201,146,74,.05);padding:6px 14px;border-radius:999px;border:1px solid var(--border)}
+.hero .status-pill .dot{width:6px;height:6px;background:var(--glow);border-radius:50%;box-shadow:0 0 8px var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,146,74,.2),transparent)}
+html[lang="en"] .section-title::after{background:linear-gradient(270deg,rgba(201,146,74,.2),transparent)}
+
+.live-section{margin-bottom:48px}
+.live-window{position:relative;width:100%;height:280px;background:#000;border:1px solid var(--border-strong);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.8)}
+.live-window canvas{width:100%;height:100%;display:block}
+.window-title{position:absolute;top:0;left:0;right:0;padding:8px 16px;background:linear-gradient(180deg,rgba(20,16,12,.9),transparent);display:flex;align-items:center;gap:6px;z-index:5;pointer-events:none}
+.window-dot{width:8px;height:8px;border-radius:50%}
+.window-dot.red{background:#ff5f56}
+.window-dot.yellow{background:#ffbd2e}
+.window-dot.green{background:#27c93f}
+.window-label{margin-right:auto;font-size:.7rem;color:rgba(232,220,200,.4);font-family:monospace;letter-spacing:1px}
+html[lang="en"] .window-label{margin-right:0;margin-left:auto}
+.live-caption{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.live-caption .title{color:var(--text-main);font-weight:700;font-size:.95rem}
+.live-caption .subtitle{color:var(--text-muted);font-size:.8rem;margin-top:2px}
+.coming-soon{font-size:.7rem;color:var(--brass);background:rgba(201,146,74,.1);padding:4px 10px;border-radius:6px;border:1px solid var(--border);text-transform:uppercase;letter-spacing:1px}
+
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;justify-content:center}
+.cat-btn{padding:8px 20px;background:transparent;border:1px solid var(--border);color:var(--text-muted);border-radius:999px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:500;transition:all .25s}
+.cat-btn:hover{border-color:var(--brass);color:var(--text-main)}
+.cat-btn.active{background:var(--brass);border-color:var(--brass);color:#14100c;font-weight:700}
+
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;padding-bottom:50px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s,background .35s;display:flex;flex-direction:column;cursor:pointer;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brass);background:var(--card-hover)}
+.card-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0805}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-image img{transform:scale(1.05)}
+.badge{position:absolute;top:14px;left:14px;background:var(--brass);color:#14100c;padding:4px 12px;border-radius:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-title{font-size:1.05rem;font-weight:700;color:var(--text-main)}
+.card-desc{color:var(--text-muted);font-size:.85rem;line-height:1.7;flex:1}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:14px;border-top:1px solid var(--border)}
+.price{font-weight:700;font-size:1.05rem;color:var(--brass)}
+.price small{font-size:.72rem;color:var(--text-muted);font-weight:400;margin-right:3px}
+.view-btn{background:var(--brass);color:#14100c;padding:7px 16px;border-radius:8px;font-size:.8rem;font-weight:700;transition:background .25s}
+.card:hover .view-btn{background:var(--glow)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--text-muted);font-size:1.05rem}
+
+.links-section{margin-bottom:48px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.link-btn{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:linear-gradient(145deg,#1a1410,#0f0b08);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text-main);font-size:1rem;font-weight:700;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+[data-theme="light"] .link-btn{background:linear-gradient(145deg,#fffaf0,#f4efe6)}
+.link-btn::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent)}
+.
+-btn:hover{transform:translateY(-2px)}
+.link-btn svg{width:22px;height:22px;fill:currentColor;opacity:.7;transition:opacity .2s,transform .2s}
+.link-btn:hover svg{opacity:1;transform:scale(1.1)}
+.link-btn.youtube:hover{border-color:var(--yt-color);box-shadow:0 5px 20px rgba(255,74,74,.15);color:var(--yt-color)}
+.link-btn.telegram:hover{border-color:var(--tg-color);box-shadow:0 5px 20px rgba(74,193,255,.15);color:var(--tg-color)}
+
+.about-section{margin-bottom:48px}
+.about-accordion{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#14100c,#0a0805);transition:border-color .3s ease}
+[data-theme="light"] .about-accordion{background:linear-gradient(145deg,#fffaf0,#f4efe6)}
+.about-accordion:hover{border-color:var(--border-strong)}
+.accordion-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;user-select:none}
+.accordion-header h2{font-size:1.1rem;color:var(--text-main);font-weight:700}
+.accordion-icon{color:var(--brass);font-size:1.5rem;line-height:1;transition:transform .3s ease}
+.about-accordion.open .accordion-icon{transform:rotate(180deg)}
+.accordion-content{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .4s ease,padding .4s ease;padding:0 24px}
+.about-accordion.open .accordion-content{max-height:1200px;opacity:1;padding:0 24px 24px 24px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px;padding:20px}
+[data-theme="light"] .about-card{background:rgba(0,0,0,.02)}
+.about-card h3{font-size:1rem;color:var(--brass);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.about-card p{font-size:.85rem;line-height:1.7;color:var(--text-muted)}
+
+.footer{text-align:center;padding:32px 0;border-top:1px solid var(--border);color:var(--text-muted);font-size:.8rem;letter-spacing:1px}
+.footer span{color:var(--brass);font-weight:700}
+
+.ad-overlay{position:fixed;inset:0;z-index:9999;background:rgba(7,5,4,.96);backdrop-filter:blur(12px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.ad-overlay.show{opacity:1;pointer-events:all}
+.ad-top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.ad-label{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.ad-label-dot{width:8px;height:8px;border-radius:50%;background:#e74c3c;animation:pulse 1.5s ease-in-out infinite}
+.ad-timer{display:flex;align-items:center;gap:12px;color:var(--text-main);font-size:.95rem;font-weight:600}
+.timer-ring{position:relative;width:44px;height:44px}
+.timer-ring svg{transform:rotate(-90deg);width:44px;height:44px}
+.timer-ring circle{fill:none;stroke-width:3}
+.timer-ring .bg{stroke:rgba(255,255,255,.12)}
+.timer-ring .fg{stroke:var(--brass);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--text-main)}
+.skip-btn{background:rgba(255,255,255,.08);border:1px solid var(--border-strong);color:var(--text-main);padding:10px 22px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px;transition:all .3s;opacity:.4;pointer-events:none}
+.skip-btn.enabled{opacity:1;pointer-events:all;background:rgba(201,146,74,.15);border-color:var(--brass);color:var(--brass)}
+.skip-btn.enabled:hover{background:rgba(201,146,74,.25);transform:translateX(-3px)}
+.skip-btn svg{width:16px;height:16px}
+.ad-video-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.ad-video-container{width:100%;max-width:900px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid var(--border-strong);position:relative}
+.ad-video-container iframe{width:100%;height:100%;border:0}
+.ad-video-shield{position:absolute;inset:0;z-index:2;cursor:not-allowed}
+.ad-overlay.skip-ready .ad-video-shield{display:none}
+.ad-bottom{padding:18px 24px;text-align:center;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border)}
+
+.download-overlay{position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
+.download-overlay.show{opacity:1;pointer-events:all}
+.download-card{background:var(--card);border:1px solid var(--border-strong);border-radius:24px;max-width:560px;width:100%;padding:40px 32px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.9);transition:transform .5s cubic-bezier(.2,.9,.3,1.3);position:relative;overflow:hidden}
+.download-overlay.show .download-card{transform:scale(1)}
+.download-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0deg,var(--brass) 90deg,transparent 180deg,transparent 360deg);opacity:.08;animation:rotate 6s linear infinite;pointer-events:none}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.download-card > *{position:relative;z-index:1}
+.download-icon-wrap{width:88px;height:88px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(135deg,var(--brass),var(--brass-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(201,146,74,.4);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.download-icon-wrap svg{width:42px;height:42px;color:#14100c}
+.download-title{font-size:1.5rem;font-weight:700;color:var(--text-main);margin-bottom:8px}
+.download-subtitle{color:var(--text-muted);font-size:.95rem;margin-bottom:28px}
+.download-product-name{display:inline-block;background:rgba(201,146,74,.08);border:1px solid var(--border);padding:6px 16px;border-radius:999px;font-size:.85rem;color:var(--brass);margin-bottom:28px;font-weight:700}
+.big-download-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--brass),var(--brass-dark));color:#fff;padding:16px 42px;border-radius:16px;text-decoration:none;font-size:1.05rem;font-weight:700;font-family:inherit;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(201,146,74,.4);transition:all .3s;position:relative;overflow:hidden;min-width:240px}
+.big-download-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .6s}
+.big-download-btn:hover::before{left:100%}
+.big-download-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(201,146,74,.55)}
+.big-download-btn svg{width:22px;height:22px}
+.close-download{margin-top:24px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:10px 24px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:500;transition:all .25s}
+.close-download:hover{border-color:var(--brass);color:var(--text-main)}
+
+@media(max-width:700px){
+  .header-inner{flex-wrap:wrap}
+  .search{width:100%;order:4}
+  .hero{padding:40px 0 30px}
+  .hero h1{font-size:1.7rem}
+  .products{grid-template-columns:1fr;gap:20px}
+  .links{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .ad-top{padding:14px 16px}
+  .skip-btn{padding:8px 16px;font-size:.82rem}
+  .ad-video-wrap{padding:10px}
+  .download-card{padding:32px 24px}
+  .download-title{font-size:1.25rem}
+  .big-download-btn{padding:14px 32px;font-size:.95rem;width:100%}
+  .live-window{height:220px}
+  .logo img{height:34px;width:34px}
+  .logo span{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Crow" onerror="this.style.display='none'">
+      <span>crow™ <span class="accent">design</span></span>
+    </a>
+    <div class="header-actions">
+      <input type="search" id="search" class="search" placeholder="جستجو در مودها">
+      <button class="lang-btn" id="langToggle">EN</button>
+      <button id="themeToggle" class="theme-toggle" title="تغییر تم">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>crow™ <span class="accent">mod store</span></h1>
+    <p data-fa="مودهای ویژه ماینکرافت — استودیو مستقل Crow™ Design" data-en="Premium Minecraft Mods — Crow™ Design Independent Studio">مودهای ویژه ماینکرافت — استودیو مستقل Crow™ Design</p>
+    <div class="status-pill">
+      <span class="dot"></span>
+      <span data-fa="در حال توسعه" data-en="In Development">در حال توسعه</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="live-section">
+    <div class="section-title" data-fa="دنیای زنده‌ی Rust & Roots" data-en="Live World of Rust & Roots">دنیای زنده‌ی Rust & Roots</div>
+    <div class="live-window">
+      <div class="window-title">
+        <span class="window-dot red"></span>
+        <span class="window-dot yellow"></span>
+        <span class="window-dot green"></span>
+        <span class="window-label">live_preview.bin</span>
+      </div>
+      <canvas id="liveCanvas"></canvas>
+    </div>
+    <div class="live-caption">
+      <div>
+        <div class="title">Rust & Roots: The Last Spark</div>
+        <div class="subtitle" data-fa="یک ماجراجویی پوینت اند کلیک بدون کلام" data-en="A wordless point-and-click adventure">یک ماجراجویی پوینت اند کلیک بدون کلام</div>
+      </div>
+      <span class="coming-soon" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span>
+    </div>
+  </div>
+
+  <div class="section-title" data-fa="فروشگاه مودها" data-en="Mod Store">فروشگاه مودها</div>
+  <div id="categories" class="categories"></div>
+  <div id="products" class="products"></div>
+  <div id="empty" class="empty" hidden data-fa="محصولی یافت نشد" data-en="No products found">محصولی یافت نشد</div>
+
+  <div class="links-section">
+    <div class="section-title" data-fa="ما را دنبال کنید" data-en="Follow Us">ما را دنبال کنید</div>
+    <div class="links">
+      <a href="لینک" class="link-btn youtube" target="_blank" rel="noopener">
+        <span data-fa="یوتیوب" data-en="YouTube">یوتیوب</span>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="لینک" class="link-btn telegram" target="_blank" rel="noopener">
+        <span data-fa="تلگرام" data-en="Telegram">تلگرام</span>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-accordion" id="aboutAccordion">
+      <div class="accordion-header" id="accordionTrigger">
+        <h2 data-fa="درباره تیم Crow™" data-en="About Crow™ Team">درباره تیم Crow™</h2>
+        <span class="accordion-icon">⌄</span>
+      </div>
+      <div class="accordion-content">
+        <div class="about-grid">
+          <div class="about-card">
+            <h3><span data-fa="ما کی هستیم؟" data-en="Who We Are">ما کی هستیم؟</span></h3>
+            <p data-fa="Crow™ Design یک استودیوی مستقل کوچک است که با عشق به هنر، داستان‌گویی و طراحی مکانیکی، بازی‌ها و مودهایی می‌سازد که در دل و ذهن بازیکن باقی می‌مانند." data-en="Crow™ Design is a small independent studio fueled by a love for art, storytelling, and mechanical design. We craft games and mods that linger in the hearts and minds of players.">Crow™ Design یک استودیوی مستقل کوچک است که با عشق به هنر، داستان‌گویی و طراحی مکانیکی، بازی‌ها و مودهایی می‌سازد که در دل و ذهن بازیکن باقی می‌مانند.</p>
+          </div>
+          <div class="about-card">
+            <h3><span data-fa="فلسفه‌ی ما" data-en="Our Philosophy">فلسفه‌ی ما</span></h3>
+            <p data-fa="ما بازی‌ها و مودهایی می‌سازیم که تجربه‌ی بازیکن را عمیق‌تر می‌کنند. جایی که جزئیات، رنگ، صدا و انیمیشن با هم یکی می‌شوند تا دنیایی ماندگار بسازند." data-en="We create games and mods that deepen the player's experience. Where details, color, sound and animation come together to build an unforgettable world.">ما بازی‌ها و مودهایی می‌سازیم که تجربه‌ی بازیکن را عمیق‌تر می‌کنند. جایی که جزئیات، رنگ، صدا و انیمیشن با هم یکی می‌شوند تا دنیایی ماندگار بسازند.</p>
+          </div>
+          <div class="about-card">
+            <h3><span data-fa="چه می‌سازیم؟" data-en="What We Build">چه می‌سازیم؟</span></h3>
+            <p data-fa="از مودهای گرافیکی و بهینه‌سازی تا سیستم‌های گیم‌پلی، دکوراسیون و تکنولوژی. همه چیز را از صفر می‌سازیم تا هر پروژه امضای منحصربه‌فرد خودش را داشته باشد." data-en="From graphics and optimization mods to gameplay, decoration and tech systems. We build everything from scratch so each project carries its own signature.">از مودهای گرافیکی و بهینه‌سازی تا سیستم‌های گیم‌پلی، دکوراسیون و تکنولوژی. همه چیز را از صفر می‌سازیم تا هر پروژه امضای منحصربه‌فرد خودش را داشته باشد.</p>
+          </div>
+          <div class="about-card">
+            <h3><span data-fa="تعهد ما" data-en="Our Promise">تعهد ما</span></h3>
+            <p data-fa="محصولات ما با کیفیت بالا و پشتیبانی واقعی ارائه می‌شوند. هدف ما ساختن جامعه‌ای از بازیکن‌هایی است که به هنر و تجربه‌ی خوب اهمیت می‌دهند." data-en="Our products come with high quality and real support. We aim to build a community of players who care about art and great experiences.">محصولات ما با کیفیت بالا و پشتیبانی واقعی ارائه می‌شوند. هدف ما ساختن جامعه‌ای از بازیکن‌هایی است که به هنر و تجربه‌ی خوب اهمیت می‌دهند.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p><span>crow™ design</span> © 2026 — <span data-fa="ساخته‌شده با عشق و کد" data-en="Made with love and code">ساخته‌شده با عشق و کد</span></p>
+  </div>
+</footer>
+
+<div class="ad-overlay" id="adOverlay">
+  <div class="ad-top">
+    <div class="ad-label">
+      <span class="ad-label-dot"></span>
+      <span data-fa="تبلیغات" data-en="Advertisement">تبلیغات</span>
+    </div>
+    <div class="ad-timer">
+      <span data-fa="در حال پخش ویدیو" data-en="Playing video">در حال پخش ویدیو</span>
+      <div class="timer-ring">
+        <svg viewBox="0 0 44 44">
+          <circle class="bg" cx="22" cy="22" r="20"/>
+          <circle class="fg" id="timerCircle" cx="22" cy="22" r="20" stroke-dasharray="125.6" stroke-dashoffset="0"/>
+        </svg>
+        <span class="timer-num" id="timerNum">۱۰</span>
+      </div>
+    </div>
+    <button class="skip-btn" id="skipBtn">
+      <span data-fa="رد کردن تبلیغ" data-en="Skip Ad">رد کردن تبلیغ</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="ad-video-wrap">
+    <div class="ad-video-container">
+      <div class="ad-video-shield"></div>
+      <div id="videoEmbed"></div>
+    </div>
+  </div>
+  <div class="ad-bottom" data-fa="پس از پایان زمان می‌توانید ویدیو را رد کنید و به صفحه دانلود بروید" data-en="After the countdown you can skip the video and go to the download page">پس از پایان زمان می‌توانید ویدیو را رد کنید و به صفحه دانلود بروید</div>
+</div>
+
+<div class="download-overlay" id="downloadOverlay">
+  <div class="download-card">
+    <div class="download-icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <path d="M7 10l5 5 5-5"/>
+        <path d="M12 15V3"/>
+      </svg>
+    </div>
+    <h2 class="download-title" data-fa="مود آماده دانلود است" data-en="Mod ready to download">مود آماده دانلود است</h2>
+    <p class="download-subtitle" data-fa="روی دکمه زیر کلیک کنید تا فایل دانلود شود" data-en="Click the button below to download the file">روی دکمه زیر کلیک کنید تا فایل دانلود شود</p>
+    <div class="download-product-name" id="downloadProductName"></div>
+    <div>
+      <a class="big-download-btn" id="bigDownloadBtn" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <path d="M7 10l5 5 5-5"/>
+          <path d="M12 15V3"/>
+        </svg>
+        <span data-fa="دانلود فایل" data-en="Download File">دانلود فایل</span>
+      </a>
+    </div>
+    <button class="close-download" id="closeDownload" data-fa="بازگشت به فروشگاه" data-en="Back to Store">بازگشت به فروشگاه</button>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  JSON_URL: "https://xy6zy.ir/s/json/jsonnnnnn.json",
+  JSON_FALLBACK: "products.json",
+  AD_DURATION: 10,
+  FALLBACK_YOUTUBE_ID: "dQw4w9WgXcQ",
+  VIDEO_START_DELAY: 1200
+};
+
+let allProducts=[],currentCategory='همه',searchTerm='';
+let adCountdown=null,currentProduct=null,adStartTimeout=null;
+let currentLang = 'fa';
+
+/* ============ i18n ============ */
+const langToggleBtn = document.getElementById('langToggle');
+langToggleBtn.addEventListener('click', () => {
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+  langToggleBtn.textContent = currentLang === 'fa' ? 'EN' : 'FA';
+  document.querySelectorAll('[data-fa]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + currentLang);
+  });
+  currentCategory = currentLang === 'fa' ? 'همه' : 'All';
+  renderCategories();
+  renderProducts();
+});
+
+/* ============ Accordion ============ */
+const accordion = document.getElementById('aboutAccordion');
+document.getElementById('accordionTrigger').addEventListener('click', () => {
+  accordion.classList.toggle('open');
+});
+
+/* ============ Products ============ */
+async function loadProducts(){
+  try{
+    let res = await fetch(CONFIG.JSON_URL, { cache: "no-store" });
+    if(!res.ok) throw new Error("server error");
+    allProducts = await res.json();
+    if(!Array.isArray(allProducts)) throw new Error("invalid json");
+    currentCategory = currentLang === 'fa' ? 'همه' : 'All';
+    renderCategories();
+    renderProducts();
+  }catch(err){
+    try{
+      const res2 = await fetch(CONFIG.JSON_FALLBACK, { cache: "no-store" });
+      if(!res2.ok) throw new Error("local error");
+      allProducts = await res2.json();
+      currentCategory = currentLang === 'fa' ? 'همه' : 'All';
+      renderCategories();
+      renderProducts();
+    }catch(err2){
+      document.getElementById('products').innerHTML=
+        '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1">خطا در بارگذاری محصولات</p>';
+    }
+  }
+}
+
+function renderCategories(){
+  const allLabel = currentLang === 'fa' ? 'همه' : 'All';
+  const cats=[allLabel,...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+  const c=document.getElementById('categories');
+  c.innerHTML=cats.map(x=>`<button class="cat-btn ${x===currentCategory?'active':''}" data-cat="${x}">${x}</button>`).join('');
+  c.querySelectorAll('.cat-btn').forEach(b=>b.addEventListener('click',()=>{
+    currentCategory=b.dataset.cat;renderCategories();renderProducts();
+  }));
+}
+
+function renderProducts(){
+  const allLabel = currentLang === 'fa' ? 'همه' : 'All';
+  const c=document.getElementById('products'),e=document.getElementById('empty');
+  const f=allProducts.filter(p=>{
+    const cm=currentCategory===allLabel||p.category===currentCategory;
+    const sm=!searchTerm||p.name.toLowerCase().includes(searchTerm)||p.description.toLowerCase().includes(searchTerm);
+    return cm&&sm;
+  });
+  if(!f.length){c.innerHTML='';e.hidden=false;return;}
+  e.hidden=true;
+  const viewLabel = currentLang === 'fa' ? 'مشاهده' : 'View';
+  const priceUnit = currentLang === 'fa' ? 'تومان' : 'Toman';
+  c.innerHTML=f.map(p=>`
+    <article class="card" data-id="${p.id}">
+      <div class="card-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        ${p.badge?`<span class="badge">${p.badge}</span>`:''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${p.name}</h3>
+        <p class="card-desc">${p.description}</p>
+        <div class="card-footer">
+          <span class="price">${Number(p.price).toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en-US')} <small>${priceUnit}</small></span>
+          <span class="view-btn">${viewLabel}</span>
+        </div>
+      </div>
+    </article>`).join('');
+
+  c.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      const id=Number(card.dataset.id);
+      const prod=allProducts.find(p=>p.id===id);
+      if(prod) startAdFlow(prod);
+    });
+  });
+}
+
+/* ============ Ad Flow ============ */
+function startAdFlow(product){
+  currentProduct=product;
+  clearInterval(adCountdown);
+  clearTimeout(adStartTimeout);
+
+  const ytId=(product.youtubeId&&product.youtubeId.trim())||CONFIG.FALLBACK_YOUTUBE_ID;
+  const embedURL=`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+
+  const adOverlay=document.getElementById('adOverlay');
+  const skipBtn=document.getElementById('skipBtn');
+  const timerCircle=document.getElementById('timerCircle');
+  const timerNum=document.getElementById('timerNum');
+
+  skipBtn.classList.remove('enabled');
+  adOverlay.classList.remove('skip-ready');
+  timerCircle.style.strokeDashoffset='0';
+  timerNum.textContent=toPersian(CONFIG.AD_DURATION);
+
+  adOverlay.classList.add('show');
+
+  const videoEl=document.getElementById('videoEmbed');
+  videoEl.innerHTML=`<iframe id="ytFrame" src="${embedURL}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+
+  const iframe=document.getElementById('ytFrame');
+  let started=false;
+  const startTimerOnce=()=>{
+    if(started)return;
+    started=true;
+    adStartTimeout=setTimeout(()=>startTimer(),CONFIG.VIDEO_START_DELAY);
+  };
+  iframe.addEventListener('load',startTimerOnce);
+  adStartTimeout=setTimeout(startTimerOnce,3500);
+}
+
+function startTimer(){
+  const circle=document.getElementById('timerCircle');
+  const num=document.getElementById('timerNum');
+  const circumference=125.6;
+  let remaining=CONFIG.AD_DURATION;
+  num.textContent=toPersian(remaining);
+  circle.style.strokeDashoffset='0';
+  clearInterval(adCountdown);
+  adCountdown=setInterval(()=>{
+    remaining--;
+    num.textContent=toPersian(Math.max(remaining,0));
+    const offset=circumference*(1-remaining/CONFIG.AD_DURATION);
+    circle.style.strokeDashoffset=offset;
+    if(remaining<=0){
+      clearInterval(adCountdown);
+      enableSkip();
+    }
+  },1000);
+}
+
+function enableSkip(){
+  document.getElementById('skipBtn').classList.add('enabled');
+  document.getElementById('adOverlay').classList.add('skip-ready');
+}
+
+function toPersian(n){
+  if(currentLang !== 'fa') return String(n);
+  return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+document.getElementById('skipBtn').addEventListener('click',()=>{
+  if(!document.getElementById('adOverlay').classList.contains('skip-ready'))return;
+  goToDownload();
+});
+
+function goToDownload(){
+  clearInterval(adCountdown);
+  clearTimeout(adStartTimeout);
+  document.getElementById('adOverlay').classList.remove('show');
+  setTimeout(()=>{ document.getElementById('videoEmbed').innerHTML=''; },400);
+
+  document.getElementById('downloadProductName').textContent=currentProduct.name;
+  const dlBtn=document.getElementById('bigDownloadBtn');
+  if(currentProduct.file){
+    dlBtn.href=currentProduct.file;
+    dlBtn.style.display='inline-flex';
+  }else{
+    dlBtn.style.display='none';
+  }
+  setTimeout(()=>{ document.getElementById('downloadOverlay').classList.add('show'); },200);
+}
+
+document.getElementById('closeDownload').addEventListener('click',()=>{
+  document.getElementById('downloadOverlay').classList.remove('show');
+  currentProduct=null;
+});
+
+/* ============ Search & Theme ============ */
+document.getElementById('search').addEventListener('input',e=>{
+  searchTerm=e.target.value.trim().toLowerCase();renderProducts();
+});
+
+const tb=document.getElementById('themeToggle');
+const iconMoon=document.getElementById('iconMoon');
+const iconSun=document.getElementById('iconSun');
+const st=localStorage.getItem('theme')||'dark';
+document.documentElement.setAttribute('data-theme',st);
+updateThemeIcon(st);
+
+function updateThemeIcon(theme){
+  iconMoon.style.display=theme==='dark'?'block':'none';
+  iconSun.style.display=theme==='light'?'block':'none';
+}
+
+tb.addEventListener('click',()=>{
+  const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('theme',n);
+  updateThemeIcon(n);
+});
+
+/* ============ Live Canvas ============ */
+(function() {
+  const canvas = document.getElementById('liveCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, dpr;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    W = rect.width;
+    H = rect.height;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const stars = Array.from({ length: 40 }, () => ({
+    x: Math.random(), y: Math.random(),
+    s: Math.random() * 1.2 + 0.3,
+    ph: Math.random() * Math.PI * 2,
+    speed: 0.5 + Math.random() * 1.5
+  }));
+
+  const gears = [
+    { x: 0.15, y: 0.3, r: 32, teeth: 12, speed: 0.15, color: 'rgba(201, 146, 74, 0.15)' },
+    { x: 0.3, y: 0.2, r: 18, teeth: 8, speed: -0.25, color: 'rgba(201, 146, 74, 0.1)' },
+    { x: 0.85, y: 0.4, r: 45, teeth: 14, speed: 0.1, color: 'rgba(201, 146, 74, 0.12)' },
+    { x: 0.7, y: 0.7, r: 22, teeth: 9, speed: -0.2, color: 'rgba(201, 146, 74, 0.08)' }
+  ];
+
+  const dust = Array.from({ length: 25 }, () => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.0005,
+    vy: -Math.random() * 0.0008 - 0.0002,
+    r: Math.random() * 1.5 + 0.5,
+    alpha: Math.random() * 0.3 + 0.1
+  }));
+
+  const moon = { x: 0.8, y: 0.25, r: 28 };
+  let t = 0, last = performance.now();
+
+  function drawGear(cx, cy, r, teeth, rot, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    const total = teeth * 4;
+    for (let i = 0; i < total; i++) {
+      const a = (i / total) * Math.PI * 2;
+      const q = (i % 4 < 2) ? r : r * 0.8;
+      ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q);
+    }
+    ctx.closePath();
+    ctx.moveTo(r * 0.3, 0);
+    ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2, true);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    t += dt;
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#0a0805');
+    bgGrad.addColorStop(0.6, '#14100c');
+    bgGrad.addColorStop(1, '#050403');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    for (const s of stars) {
+      const alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.ph));
+      ctx.fillStyle = `rgba(230, 240, 255, ${alpha * 0.6})`;
+      ctx.fillRect(s.x * W, s.y * H, s.s, s.s);
+    }
+
+    const mx = moon.x * W, my = moon.y * H;
+    const moonGrad = ctx.createRadialGradient(mx, my, 0, mx, my, moon.r * 3);
+    moonGrad.addColorStop(0, 'rgba(255, 230, 180, 0.25)');
+    moonGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = moonGrad;
+    ctx.beginPath(); ctx.arc(mx, my, moon.r * 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(244, 235, 211, 0.9)';
+    ctx.beginPath(); ctx.arc(mx, my, moon.r, 0, Math.PI * 2); ctx.fill();
+
+    for (const g of gears) drawGear(g.x * W, g.y * H, g.r, g.teeth, t * g.speed, g.color);
+
+    const horizonY = H * 0.75;
+    const horizonGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    horizonGrad.addColorStop(0, 'rgba(60, 40, 25, 0.4)');
+    horizonGrad.addColorStop(1, 'rgba(10, 7, 5, 0.9)');
+    ctx.fillStyle = horizonGrad;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+    ctx.strokeStyle = 'rgba(201, 146, 74, 0.3)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, horizonY); ctx.lineTo(W, horizonY); ctx.stroke();
+
+    for (const d of dust) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.y < -0.05) { d.y = 1.05; d.x = Math.random(); }
+      if (d.x < -0.05) d.x = 1.05;
+      if (d.x > 1.05) d.x = -0.05;
+      ctx.fillStyle = `rgba(200, 180, 140, ${d.alpha})`;
+      ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.2);
+    const glowGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, W * 0.4);
+    glowGrad.addColorStop(0, `rgba(143, 245, 218, ${0.03 + pulse * 0.02})`);
+    glowGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = glowGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+loadProducts();
+</script>
+</body>
+</html>
